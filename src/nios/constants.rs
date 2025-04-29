@@ -1,26 +1,5 @@
 #![allow(dead_code)]
 
-pub const NIOS_PKT_8X8_MAGIC: u8 = 0x41; // 'A'
-pub const NIOS_PKT_8X16_MAGIC: u8 = 0x42; // 'B'
-pub const NIOS_PKT_8X32_MAGIC: u8 = 0x43; // 'C'
-pub const NIOS_PKT_8X64_MAGIC: u8 = 0x44; // 'D'
-pub const NIOS_PKT_16X64_MAGIC: u8 = 0x45; // 'E'
-pub const NIOS_PKT_32X32_MAGIC: u8 = 0x4B; // 'K'
-
-// pub const NIOS_PKT_LEGACY_MAGIC: u8 = 0x4E; // 'N'
-
-/* Flag bits */
-pub const NIOS_PKT_FLAG_READ: u8 = 0x0;
-pub const NIOS_PKT_FLAG_WRITE: u8 = 0x1;
-pub const NIOS_PKT_FLAG_SUCCESS: u8 = 0x2;
-
-/* Request packet indices */
-pub const NIOS_PKT_IDX_MAGIC: usize = 0x0;
-pub const NIOS_PKT_IDX_TARGET_ID: usize = 0x1;
-pub const NIOS_PKT_IDX_FLAGS: usize = 0x2;
-pub const NIOS_PKT_IDX_ADDR: usize = 0x4;
-//pub (crate) const NIOS_PKT_8X8_IDX_DATA: usize = 0x5;
-
 /* IDs 0x80 through 0xff will not be assigned by Nuand. These are reserved
  * for user customizations */
 pub const NIOS_PKT_TARGET_USR1: u8 = 0x80;
