@@ -1,6 +1,6 @@
 #![allow(dead_code)]
 
-mod dc_calibration;
+pub mod dc_calibration;
 
 use crate::bladerf::{Channel, khz, mhz};
 use crate::bladerf1::BladeRf1;
