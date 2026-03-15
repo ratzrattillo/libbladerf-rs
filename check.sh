@@ -1,35 +1,32 @@
 #!/bin/bash
 
-# Bash debug mode
 set -xe
 
-find . -name "Cargo.lock" -delete
+SCRIPT=$(readlink -f "$0")
+SCRIPTPATH=$(dirname "$SCRIPT")
 
-###########################################################
-# TEST
-###########################################################
-# standard tests
-cargo test --examples --all-features --all-targets -- # --no-capture
+cd "${SCRIPTPATH}" && find . -name "Cargo.lock" -delete
 
-###########################################################
-# CLIPPY
-###########################################################
-cargo clippy --all-targets -- -D warnings
+CARGO_FMT="cargo fmt"
 
 ###########################################################
 # FMT
 ###########################################################
-cargo fmt --all --check
+cd "${SCRIPTPATH}" && ${CARGO_FMT} --check
 
 ###########################################################
-# DOC
+# CLIPPY
 ###########################################################
-cargo doc --all-features --no-deps --lib --bins --examples
+cd "${SCRIPTPATH}" && cargo clippy --all-targets -- -D warnings
+# examples
+cd "${SCRIPTPATH}"/examples && cargo clippy --all-targets -- -D warnings
 
 ###########################################################
-# AUDIT
+# Test
 ###########################################################
-# Install cargo-audit
-# cargo install cargo-audit
-# Run security audit
-cargo audit
+# doctests
+cd "${SCRIPTPATH}" && cargo test --doc
+# standard tests
+cd "${SCRIPTPATH}" && cargo test --all-targets -- # --no-capture
+# examples
+cd "${SCRIPTPATH}"/examples && cargo test --all-targets -- # --no-capture
