@@ -269,6 +269,36 @@ yet. `bladerf2` is independent of `bladerf1`: either can be enabled alone, or
 both together (`--no-default-features --features bladerf2` builds a
 BladeRF2-only driver).
 
+## Resources
+
+The `resources/` directory holds the reference material used to develop the drivers. The PDFs are the source of truth. If the Markdown differs from the PDF, follow the PDF and fix the Markdown.
+
+### How Markdown was created (and how to create more)
+
+The [docling](https://github.com/docling-project/docling) converting tool was used.
+
+1. Install it in a virtual environment:
+
+   ```bash
+   python3 -m venv ~/.venvs/docling
+   ~/.venvs/docling/bin/pip install docling
+   ```
+
+2. Convert the PDF (run from the repository root):
+
+   ```bash
+   ~/.venvs/docling/bin/docling \
+     resources/bladerf2_hardware_datasheets/original/ad9361/reference-manual-ug-570.pdf \
+     --to md \
+     --image-export-mode embedded \
+     --no-ocr \
+     --output resources/bladerf2_hardware_datasheets/markdown/ad9361
+   ```
+
+   `--output` is a directory. The result keeps the PDF's file name, so rename it if needed (here to `ug-570.md`).
+
+3. The output was manually proofread against the original by contributors. Please check register maps, tables, bit fields, formulas and figures with particular care.
+
 ## Examples
 
 Git-tracked examples live in `examples/bladerf1/` and `examples/bladerf2/`
