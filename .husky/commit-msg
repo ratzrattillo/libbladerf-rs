@@ -1,7 +1,14 @@
 #!/bin/sh
-# Validate the proposed commit message against Conventional Commits using git-cliff.
+# Validate the proposed commit message against Conventional Commits.
+#
 # cliff.toml sets require_conventional=true, so git-cliff exits non-zero on a
-# non-conventional message.
+# non-conventional message. The empty range is required: without any range
+# argument git-cliff walks the entire history, so a legacy non-conventional
+# commit would reject every new commit regardless of its own message.
+#
+# git-cliff 2.14.2 panics instead of reporting when --with-commit receives a
+# non-conventional message. The exit status is still reliable (0 valid,
+# non-zero invalid), so stderr is suppressed and the message is reported here.
 
 msg_file="$1"
 msg="$(head -n1 "$msg_file")"
@@ -16,7 +23,14 @@ if ! command -v git-cliff >/dev/null 2>&1; then
   exit 1
 fi
 
-if ! git-cliff --unreleased --with-commit "$msg" --output /dev/null >/dev/null 2>&1; then
+# An unborn branch has no HEAD to range against.
+if git rev-parse --verify -q HEAD >/dev/null; then
+  range="HEAD..HEAD"
+else
+  range="--no-tag"
+fi
+
+if ! git-cliff --with-commit "$msg" "$range" --output /dev/null >/dev/null 2>&1; then
   echo "commit-msg: '$msg' is not a valid Conventional Commit." >&2
   echo "Format: <type>[optional scope]: <description>  (e.g. 'feat(parser): add arrays')" >&2
   echo "See https://www.conventionalcommits.org/" >&2

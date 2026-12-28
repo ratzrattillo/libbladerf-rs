@@ -19,7 +19,7 @@ members = [".", "examples/bladerf1/calibrate", "examples/bladerf1/dc-cal-table",
 [dependencies]
 bitflags = "2"
 thiserror = "2.0"
-nusb = "0.2.7"
+nusb = "0.2"
 log = "0.4"
 serde = { version = "1", features = ["derive"], optional = true }
 serde_json = { version = "1", optional = true }
