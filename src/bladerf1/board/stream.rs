@@ -2305,7 +2305,7 @@ mod tests {
                 .unwrap_or_else(|| panic!("{s} missing in {log:?}"))
         };
         assert!(
-            !log.contains(&"cancel_all".to_string()),
+            !log.iter().any(|l| l == "cancel_all"),
             "a non-cancellable endpoint must not be cancelled"
         );
         let last_complete = log
